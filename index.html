@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Algorithms</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1410 0%, #2d1f0a 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .header p { color: #aaa; font-size: 1.1rem; }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .algo-card {
+            padding: 25px;
+            border-top: 4px solid var(--accent);
+        }
+
+        .algo-card h3 { color: var(--accent); margin-bottom: 10px; }
+
+        .algo-card .complexity {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+
+        .complexity-item {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .category-badge {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--accent);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .category-badge:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chart-line"></i> Python Algorithms</h1>
+            <p>Implementações otimizadas de algoritmos clássicos</p>
+        </div>
+
+        <div class="glass-card">
+            <h2 style="margin-bottom: 20px; color: var(--accent);">Categorias</h2>
+            <div class="categories">
+                <span class="category-badge">Sorting</span>
+                <span class="category-badge">Searching</span>
+                <span class="category-badge">Dynamic Programming</span>
+                <span class="category-badge">Graph</span>
+                <span class="category-badge">Math</span>
+                <span class="category-badge">String</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="algo-grid">
+                <div class="algo-card">
+                    <h3>🔄 Quick Sort</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(n log n)</span>
+                        <span class="complexity-item">Space: O(log n)</span>
+                    </div>
+                    <div class="code-block">
+def quicksort(arr):<br>
+&nbsp;&nbsp;if len(arr) <= 1: return arr<br>
+&nbsp;&nbsp;pivot = arr[0]<br>
+&nbsp;&nbsp;left = [x for x in arr if x < pivot]<br>
+&nbsp;&nbsp;right = [x for x in arr if x > pivot]<br>
+&nbsp;&nbsp;return quicksort(left) + [pivot] + quicksort(right)
+                    </div>
+                </div>
+
+                <div class="algo-card">
+                    <h3>🔍 Binary Search</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(log n)</span>
+                        <span class="complexity-item">Space: O(1)</span>
+                    </div>
+                    <div class="code-block">
+def binary_search(arr, target):<br>
+&nbsp;&nbsp;left, right = 0, len(arr) - 1<br>
+&nbsp;&nbsp;while left <= right:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mid = (left + right) // 2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if arr[mid] == target: return mid
+                    </div>
+                </div>
+
+                <div class="algo-card">
+                    <h3>🌳 DFS/BFS</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(V+E)</span>
+                        <span class="complexity-item">Space: O(V)</span>
+                    </div>
+                    <div class="code-block">
+def dfs(graph, node, visited):<br>
+&nbsp;&nbsp;visited.add(node)<br>
+&nbsp;&nbsp;for neighbor in graph[node]:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if neighbor not in visited:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dfs(graph, neighbor, visited)
+                    </div>
+                </div>
+
+                <div class="algo-card">
+                    <h3>💰 Knapsack</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(nW)</span>
+                        <span class="complexity-item">Space: O(nW)</span>
+                    </div>
+                    <div class="code-block">
+def knapsack(weights, values, W):<br>
+&nbsp;&nbsp;dp = [[0] * (W + 1) for _ in range(len(weights) + 1)]<br>
+&nbsp;&nbsp;for i in range(1, len(weights) + 1):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for w in range(W + 1):
+                    </div>
+                </div>
+
+                <div class="algo-card">
+                    <h3>🔗 Dijkstra</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(V²)</span>
+                        <span class="complexity-item">Space: O(V)</span>
+                    </div>
+                    <div class="code-block">
+def dijkstra(graph, start):<br>
+&nbsp;&nbsp;dist = {node: float('inf') for node in graph}<br>
+&nbsp;&nbsp;dist[start] = 0<br>
+&nbsp;&nbsp;visited = set()<br>
+&nbsp;&nbsp;while len(visited) < len(graph):
+                    </div>
+                </div>
+
+                <div class="algo-card">
+                    <h3>🔤 LCS</h3>
+                    <div class="complexity">
+                        <span class="complexity-item">Time: O(mn)</span>
+                        <span class="complexity-item">Space: O(mn)</span>
+                    </div>
+                    <div class="code-block">
+def lcs(text1, text2):<br>
+&nbsp;&nbsp;m, n = len(text1), len(text2)<br>
+&nbsp;&nbsp;dp = [[0] * (n + 1) for _ in range(m + 1)]<br>
+&nbsp;&nbsp;for i in range(1, m + 1):
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="https://github.com/OffModzKkkkj/Python-Algorithms" class="cta-button">Ver Repositório</a>
+        </div>
+    </div>
+</body>
+</html>
